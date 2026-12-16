@@ -1,6 +1,6 @@
 # Persistent Home Hub navigation
 
-Current implementation, November 30, 2026. This contract applies to Home, Codex, Style, Computer, Music, Endless Online and Finances. It supersedes cross-document feature navigation; standalone service URLs remain compatibility/debug entrypoints.
+Current implementation, November 30, 2026. This contract applies to Home, Codex, Style, Computer and all registered views. It supersedes cross-document feature navigation; standalone service URLs remain compatibility/debug entrypoints.
 
 ## What stays alive
 
@@ -16,7 +16,7 @@ The frontend gateway serves Finance under `/finances/` on the existing private H
 - Revisited workspaces reuse mounted DOM, preserving drafts, prepared music, session selection and controls. A Finance route change may replace content within its retained family shell; keep existing field/history restoration and invalidation semantics.
 - A session opened directly into a feature may prepare Home’s artwork on its first return; subsequent returns retain that presentation. First open can still require saved data or a service response; a full browser refresh still loads a document. Do not claim all network latency is eliminated. Use saved data first and keep last useful values while revalidating.
 - Newer navigation wins over pending reads. Back must remain usable. Do not replay entrance transforms or blank the outgoing view. Reduced motion stays immediate.
-- Preserve real links/deep links, query parameters, section hashes, modified clicks, downloads and external destinations. Legacy `/music/` and `/endless` entrypoints normalize into app routes. Financial writes retain original forms, tokens and revision checks.
+- Preserve real links/deep links, query parameters, section hashes, modified clicks, downloads and external destinations. Each adapter declares the legacy entry points that normalize into app routes. Financial writes retain original forms, tokens and revision checks.
 
 ## Ownership and bounds
 

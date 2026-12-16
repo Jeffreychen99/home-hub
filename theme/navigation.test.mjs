@@ -35,32 +35,11 @@ test('Back cancels motion without replaying it and reduced motion is immediate',
  const r=navigation('options',true);let commits=0;r.w.HubTransitionSwap(()=>{commits++;r.switch()});r.flush();assert.equal(commits,1);assert.equal(r.calls.length,0);
 });
 test('cross-document navigation is not delayed or held transparent while loading',()=>{
- const n=navigation();const event={button:0,target:{closest:()=>({href:'https://hub/music/',hasAttribute:()=>false})},preventDefault(){this.defaultPrevented=true}};
+ const n=navigation();const event={button:0,target:{closest:()=>({href:'https://hub/tool/',hasAttribute:()=>false})},preventDefault(){this.defaultPrevented=true}};
  n.emit('click',event);assert.equal(event.defaultPrevented,undefined);assert.deepEqual(n.assigned,[]);assert.equal(n.calls.length,0);
 });
 test('active scene skips nested panels inside a hidden outer screen',()=>{
- const hidden={closest:()=>({})},shown={id:'screen-details',closest:()=>null,getAttribute:()=> 'Details'};const doc={body:{dataset:{activeView:'other'},classList:{contains:()=>false}},querySelectorAll:s=>s==='.app-screen:not([hidden])'?[hidden,shown]:[],querySelector:s=>s==='#search-form'?{}:null};const w={addEventListener(){}};
- vm.runInNewContext(read('feature-scenes.js'),{window:w,document:doc,location:{pathname:'/music/'},MutationObserver:class{observe(){}},requestAnimationFrame(){}});assert.equal(w.HubScenes.active(),shown);assert.equal(w.HubScenes.resolve().kind,'stage');
+ const hidden={closest:()=>({})},shown={id:'screen-details',closest:()=>null,getAttribute:()=> 'Details'};const doc={body:{dataset:{activeView:'other'},classList:{contains:()=>false}},querySelectorAll:s=>s==='.app-screen:not([hidden])'?[hidden,shown]:[],querySelector:s=>s==='#search-form'?{}:null};const w={addEventListener(){},HubSceneAdapter:{resolve:({panel})=>({kind:'stage',panel})}};
+ vm.runInNewContext(read('feature-scenes.js'),{window:w,document:doc,location:{pathname:'/tool/'},MutationObserver:class{observe(){}},requestAnimationFrame(){}});assert.equal(w.HubScenes.active(),shown);assert.equal(w.HubScenes.resolve().kind,'stage');
 });
-test('screen router hides initial panels immediately and preserves nodes while exiting',()=>{
- const file=readFileSync(new URL('../../music-add/music_add/static/app.js',import.meta.url),'utf8');const start=file.indexOf('function createHubScreens('),end=file.indexOf('\n const main=',start);const source=file.slice(start,end);let swaps=0,commit;
- class Element{children=[];hidden=false;disabled=false;attributes={};classList={add(){}};append(...nodes){this.children.push(...nodes)}setAttribute(k,v){this.attributes[k]=v}}
- const root=new Element(),first=new Element(),second=new Element(),w={HubTransitionSwap(fn){swaps++;commit=fn},addEventListener(){},removeEventListener(){},dispatchEvent(){}};
- const context={window:w,document:{createElement:()=>new Element()},location:{hash:''},Event:class{}};vm.createContext(context);vm.runInContext(source+'\nthis.make=createHubScreens;',context);
- const router=context.make(root,[{id:'one',label:'One',nodes:[first]},{id:'two',label:'Two',nodes:[second]}]);assert.equal(swaps,0);assert.equal(router.panels.get('one').hidden,false);assert.equal(router.panels.get('two').hidden,true);router.select('two',true);assert.equal(swaps,1);assert.equal(router.panels.get('one').hidden,false);commit();assert.equal(router.panels.get('one').hidden,true);assert.equal(router.panels.get('two').hidden,false);assert.equal(router.panels.get('two').children[0],second);
-});
-
-test('legacy music routes share search and discovery without detaching the editor',()=>{
- const file=readFileSync(new URL('../../music-add/music_add/static/app.js',import.meta.url),'utf8');const start=file.indexOf('function createHubScreens('),end=file.indexOf('\n const main=',start);const source=file.slice(start,end);
- class Element{children=[];hidden=false;attributes={};classList={add(){}};append(...nodes){this.children.push(...nodes)}setAttribute(k,v){this.attributes[k]=v}}
- for(const hash of ['#trim','#details','#add','#discover']){
-  const root=new Element(),workspace=new Element(),discover=new Element(),events={};
-  const context={document:{createElement:()=>new Element()},window:{addEventListener:(n,f)=>events[n]=f,dispatchEvent(){}},location:{hash},Event:class{}};vm.createContext(context);vm.runInContext(source+'\nthis.make=createHubScreens;',context);
-  const router=context.make(root,[{id:'search',label:'Search',nodes:[discover]},{id:'edit',label:'Edit Song',nodes:[workspace]}]);
-  const expected=['#add','#discover'].includes(hash)?'search':'edit';
-  assert.equal(router.panels.get(expected).hidden,false);
-  router.select('search');assert.equal(router.panels.get('search').children[0],discover);router.select('edit');assert.equal(router.panels.get('edit').children[0],workspace);assert.equal(router.panels.get('edit').hidden,false);
- }
-});
-
 test('Finance siblings use their content transition instead of the Options entrance/exit pivot',()=>{const n=navigation('options',false,true);n.emit('pageshow');n.flush();assert.equal(n.calls.length,0);let commits=0,swaps=0;n.w.HubFamilyNavigation={swap(root,update){swaps++;update()}};n.w.HubTransitionSwap(()=>commits++);assert.equal(swaps,1);assert.equal(commits,1);assert.equal(n.calls.length,0)});

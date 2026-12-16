@@ -14,7 +14,7 @@ The reference is Super Smash Bros. Melee running in Dolphin, including geometry,
 
 ## Product priorities
 
-Home is a feature menu with Codex, Music Add, Finances, Endless Online and Style. BACK is the sole shared return-to-main-menu control on feature pages. No menu music, audio toggle, duplicate brand header or Menu footer. Computer remains reachable from Home. Music Add song preview/editing audio is unrelated and remains supported.
+Home shows Codex, the locally registered views in configuration order, and Style. BACK is the sole shared return-to-main-menu control on feature pages. No menu music, audio toggle, duplicate brand header or Menu footer. Computer remains reachable from Home. Audio song preview/editing audio is unrelated and remains supported.
 
 The site behaves like an app: show essential summaries on arrival, minimize document scrolling, and use deliberate local scrolling for long messages/records. Never conceal useful content by clipping it. Remove duplicate headings, unnecessary settings, implementation noise and repeated explanations. Keep material estimate/coverage limitations available.
 

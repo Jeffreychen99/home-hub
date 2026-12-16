@@ -18,14 +18,10 @@ html body .melee-back:focus-visible>span{text-decoration:underline;text-underlin
 html body .hub-has-back>.melee-scene-title{max-width:calc(100% - 130px)}
 html body .hub-has-back>.melee-scene-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1}
 html body .hub-has-back>.melee-scene-title>strong{flex-shrink:0}
-html body[data-melee-section='Endless Online'] .hub-has-back>.melee-scene-title{max-width:100%;padding-right:140px;box-sizing:border-box}
-html body[data-melee-section='Endless Online'] a.melee-back{top:0}
 html body .codex-toolbar>a.melee-back{position:relative;top:auto;right:auto;flex:none;margin-left:auto;min-width:126px;padding:4px 8px 4px 30px}
 @media(max-width:700px){
  html body a.melee-back{width:92px;font-size:17px;padding-left:25px;right:3px}
- html body[data-melee-section='Endless Online'] a.melee-back{top:-5px}
  html body .hub-has-back>.melee-scene-title{max-width:calc(100% - 95px)}
- html body[data-melee-section='Endless Online'] .hub-has-back>.melee-scene-title{max-width:100%;padding-right:98px}
  html body .codex-toolbar>a.melee-back{min-width:92px;width:92px;padding-left:25px}
 }
 

@@ -88,7 +88,7 @@ export class ChatBridge {
   const activity=activityMessage(item,turnId);return activity?[activity]:[];
  });}
  async select(threadId){
-  if(this.fixedWorkspace)throw Error('This conversation is reserved for Endless Online playtest tasks.');
+  if(this.fixedWorkspace)throw Error('This conversation is reserved for scoped tasks.');
   if(this.selecting||this.sending||this.state.activeTurn||this.state.prompts.length)throw Error('Wait for this task to finish or stop it before switching chats.');
   if(typeof threadId!=='string'||!threadId)throw Error('Choose a chat.');
   this.selecting=true;try{
@@ -109,11 +109,11 @@ export class ChatBridge {
   const ids=new Set(this.state.messages.map(x=>x.id));this.state.messages.unshift(...this.historyMessages(h.data.slice().reverse()).filter(x=>!ids.has(x.id)));
   this.state.historyCursor=h.nextCursor;this.publish();
  }
- // EO standing authorization removes prompts, not workspace write boundaries.
+ // Scoped standing authorization removes prompts, not workspace write boundaries.
  threadExecutionOptions(){return this.unattendedPlaytest?{approvalPolicy:'never',sandbox:'workspace-write',config:{'sandbox_workspace_write.network_access':true}}:{approvalPolicy:'on-request',approvalsReviewer:'user',sandbox:'workspace-write'};}
  turnExecutionOptions(){return this.unattendedPlaytest?{approvalPolicy:'never',sandboxPolicy:{type:'workspaceWrite',writableRoots:[this.fixedWorkspace],networkAccess:true,excludeTmpdirEnvVar:false,excludeSlashTmp:false}}:{};}
  async newChat(cwd){
-  if(this.fixedWorkspace&&cwd&&cwd!==this.fixedWorkspace)throw Error('This chat stays in the Endless Online project.');
+  if(this.fixedWorkspace&&cwd&&cwd!==this.fixedWorkspace)throw Error('This chat stays in the selected project.');
   if(this.sending||this.state.activeTurn||this.state.prompts.length)throw Error('Wait for this task to finish or stop it before starting a chat.');
   await this.connect();
   // Workspace must come from a real saved project, not arbitrary client input.

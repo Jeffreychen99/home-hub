@@ -33,7 +33,7 @@
  }
  function setChatStatus(value){
   const status=$('chat-status');status.textContent=value;
-  status.hidden=apiBase==='/api/eo-chat/'&&String(value).trim().toLowerCase()==='ready';
+  status.hidden=!!document.body.dataset.chatApi&&String(value).trim().toLowerCase()==='ready';
  }
  function syncComposer(){
   const hasDraft=!!input.value.trim();
@@ -109,7 +109,7 @@
     const text=document.createElement('div');text.className='chat-text';text.textContent=message.text;
     article.append(text);if(message.failed){const warning=document.createElement('small');warning.textContent='Not delivered. Send again when connected.';article.append(warning);}box.append(article);
    }
-   if(!s.messages.length){const p=document.createElement('p');p.textContent=document.body.dataset.chatApi==='/api/eo-chat/'?'What would you like to do in Endless Online? Give a task or ask about this playtest.':'What would you like to build? Choose a chat or start something new.';box.append(p);}
+   if(!s.messages.length){const p=document.createElement('p');p.textContent=document.body.dataset.chatPrompt||'What would you like to build? Choose a chat or start something new.';box.append(p);}
    if(nearBottom)box.scrollTop=box.scrollHeight;
    syncLatest();
   }

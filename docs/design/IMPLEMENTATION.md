@@ -11,24 +11,24 @@ Updated November 30, 2026. [DESIGN.md](DESIGN.md) is the index; [COMPONENTS.md](
 | `theme/controls.js`, `controls.css` | Shared native rails, fitting, control states and SVG/CSS fallback |
 | `theme/utility-controls.css` | Compact angular utility appearance; builder derives phone navigation tabs from this same source |
 | `theme/feature-scenes.js`, `.css` | Visible scene classification, connected headings and scene palette |
-| `theme/finance-shell.js`, `.css` | Normalized Finance shell, slots, dimensions, breakpoint/navigation and root panel surface |
-| `theme/finance.css` | Finance-specific data/content styles; no route-specific outer shells |
-| `theme/feature-layouts.css` | EO/Music compositions and remaining content layouts; Finance shell dimensions are not owned here |
+| Reporting adapter `theme/finance-shell.js`, `.css` | Normalized Finance shell, slots, dimensions, breakpoint/navigation and root panel surface |
+| Reporting adapter `theme/finance.css` | Finance-specific data/content styles; no route-specific outer shells |
+| `theme/feature-layouts.css` | Shared layouts. Each adapter owns its specific rules in its own `theme/integration.css` |
 | `theme/back-navigation.js`, `.css` | One BACK control and destination preservation |
 | `theme/readiness.js`, `readiness.css` | Bounded first reveal after fonts/layout and Home native-art first paint; stable fallback decision; no polling gate replay |
 | `theme/composer.js` | Autosizing message/question fields |
 | `theme/family-navigation.js` | Persistent-family content transitions and rapid/reduced-motion handling |
 | `theme/motion.js`, `menu-drag.js`, `transitions.js` | Shared camera/gesture behavior and stable opacity-only navigation/restoration |
 | `theme/background/`, `melee-background.js`, `melee-assets/` | Original scene/texture/font extraction and rendering |
-| `theme/build-theme.py` | Deterministic distribution into Hub, Music and Finance CSS/entry scripts |
+| `theme/build-theme.py` | Rebuild the shared stylesheet and registered adapter styles |
 | Finance `static/tabs.js` before generated marker | Router/cache/page lifetimes, Finance shell mounting, content section/topic adapters |
-| Hub `public/index.html`, `public/app.js` and `theme/hub.css` | Style reference specimens, skill copy actions and scene preview inside the shared Options frame |
+| Hub `core/shell.html`, `core/menu.js` and `theme/hub.css` | Style reference specimens, skill copy actions and scene preview inside the shared Options frame |
 | Hub `public/chat.js` | Chat transport, rendering and successful-send composer reset |
-| Hub `public/endless.js` before generated marker | EO UI/catalog/telemetry; no task action changes for visual QA |
+| Game adapter entry before the generated marker | EO UI/catalog/telemetry; no task action changes for visual QA |
 
 ## Build and deployment
 
-Repositories: `home-hub`, sibling `finance-tracker` and `music-add`. Run `python3 theme/build-theme.py` from Hub after canonical edits. It distributes shared CSS and JS through existing asset routes. Edit original app behavior only before generated markers. Never patch distributed copies. Static changes require a refreshed browser, not a server or playtest restart.
+The host reads its adapter list from the ignored `integrations.local.json`. Run `python3 theme/build-theme.py` from Hub after canonical edits. It distributes shared CSS and JS through existing asset routes. Edit original app behavior only before generated markers. Never patch distributed copies. Static changes require a refreshed browser, not a server or playtest restart.
 
 Finance's original page markup is normalized by HubFinanceShell before screen setup. Keep Finance.page cleanup for listeners/timers/requests and cache invalidation on data revision/mutations. Preserve original forms/handlers and field state. New shell code cannot start refreshes or submit forms.
 
@@ -44,7 +44,7 @@ Current results for the shell consolidation belong in VALIDATION.md. Past rollou
 
 ## Match-start cue ownership
 
-`theme/background/extract-start-cue.mjs/.ts` reads locally supplied IfAll data (model3 READY, model4 GO). `build-start-cue.py` converts the decoded RGBA assets and source tracks into `theme/melee-start-assets.js`. `theme/playtest-start.js/.css` owns playback and `public/endless.js` owns start-acceptance/frame/visibility signals. The canonical theme builder distributes the component through existing script/CSS routes, including the scoped persistent workspace; no API restart or CSP relaxation. Style → Theme previews the exact component without task requests. Test with `node --test theme/playtest-start.test.mjs`.
+`theme/background/extract-start-cue.mjs/.ts` reads locally supplied IfAll data (model3 READY, model4 GO). `build-start-cue.py` converts the decoded RGBA assets and source tracks into `theme/melee-start-assets.js`. `theme/playtest-start.js/.css` owns playback and the game adapter owns start-acceptance/frame/visibility signals. The canonical theme builder distributes the component through existing script/CSS routes, including the scoped persistent workspace; no API restart or CSP relaxation. Style → Theme previews the exact component without task requests. Test with `node --test theme/playtest-start.test.mjs`.
 
 ## Live control stability
 
@@ -54,11 +54,11 @@ Current results for the shell consolidation belong in VALIDATION.md. Past rollou
 
 ## EO viewer ownership evidence
 
-The original entry portion of `public/endless.js` owns `playtestPresentation`, launch submission, status polling and frame presentation. `theme/playtest-viewer-state.test.mjs` exercises the classifier and the actual status handler. A runner remains an owner during native-host replacement even when process discovery temporarily returns no spectator. Preserve the last image; use starting/reconnecting instead of an offline placeholder. A presented frame remains fresh evidence for five seconds; this is presentation evidence, not a gameplay/reward acknowledgment. The source READY/GO player remains separate in `theme/playtest-start.js`.
+The game adapter owns `playtestPresentation`, launch submission, status polling and frame presentation. `theme/playtest-viewer-state.test.mjs` exercises the classifier and the actual status handler. A runner remains an owner during native-host replacement even when process discovery temporarily returns no spectator. Preserve the last image; use starting/reconnecting instead of an offline placeholder. A presented frame remains fresh evidence for five seconds; this is presentation evidence, not a gameplay/reward acknowledgment. The source READY/GO player remains separate in `theme/playtest-start.js`.
 
 ## EO stale-token recovery
 
-`public/endless.js` original entry owns `refreshToken`/`authorizedFetch`; all EO API reads and spectator-frame fetches use it. One shared in-flight refresh promise is cleared on success/failure, uses no-store and an8-second bound, and retries a rejected GET once. POST requests never replay automatically. `eo-auth-recovery.test.mjs` covers expired tokens, concurrent status/frame rejection, persistent denial, failed refresh and mutation non-replay. Existing authentication and same-origin enforcement are unchanged. No server restart is needed for this frontend fix.
+The game adapter owns `refreshToken`/`authorizedFetch`; all EO API reads and spectator-frame fetches use it. One shared in-flight refresh promise is cleared on success/failure, uses no-store and an8-second bound, and retries a rejected GET once. POST requests never replay automatically. `eo-auth-recovery.test.mjs` covers expired tokens, concurrent status/frame rejection, persistent denial, failed refresh and mutation non-replay. Existing authentication and same-origin enforcement are unchanged. No server restart is needed for this frontend fix.
 
 
 ## Original EO item icon delivery
@@ -69,7 +69,7 @@ The original market entry owns `itemIdentity`, `itemIcon`, retained loaded offer
 
 ## Market session access
 
-`auction-access.mjs` owns fresh market discovery and optional market-only startup; `telemetry.mjs` verifies the private dashboard PID, live snapshot and native child ancestry without depending on the viewer's cached port. Both the frontend gateway and future API instances use this owner. The gateway validates the existing API token/origin before dispatch, allowing deployment without restarting the farmer-owning API. `public/endless.js` owns retryable connection/collection presentation.
+`auction-access.mjs` owns fresh market discovery and optional market-only startup; `telemetry.mjs` verifies the private dashboard PID, live snapshot and native child ancestry without depending on the viewer's cached port. Both the frontend gateway and future API instances use this owner. The gateway validates the existing API token/origin before dispatch, allowing deployment without restarting the farmer-owning API. The game adapter owns retryable connection/collection presentation.
 
 EO `playthrough/automation/market/session.py` uses the shared non-replacing `available_session` lock, generic native Host and AuctionDesk. It starts no hunt, performs no automatic transaction, preserves existing playtests, and safely releases after five idle minutes or cooperative stop. Its registry is private and uses the same verified-owner contract. Mutation reviews remain owner-bound and expire; no confirmation starts a new session or replays on failure.
 

@@ -1,25 +1,51 @@
 # Home Hub
 
-A loopback dashboard with optional Finance, Music Add, Endless Apple and Codex integrations.
-Use Node 24 and Python 3. Run `node server.mjs` and `node gateway.mjs` in separate
-terminals, then visit http://127.0.0.1:8788. No npm install is needed to start.
-Run `node --test projects.test.mjs finance-service.test.mjs` for offline checks.
+A loopback dashboard with a shared menu, chat, diagnostics and persistent tool views.
+The Hub has no fixed project list. This repository contains the host and its shared
+theme. Each optional tool owns its server adapter, menu card, routes and frontend.
 
-Clone integrations as sibling folders named finance-tracker, music-add and endless-apple
-and follow each project's setup instructions. Copy .env.example to .env.local to
-override paths and host settings. Environment variables take precedence.
-Missing services can leave their views unavailable. Chat requires a local Codex setup.
-Keep this trusted-device application private. It can run tasks and access personal data.
+## Ownership
 
-The checked-in frontend is built. Optional theme regeneration with
-`python3 theme/build-theme.py` uses available sibling sources and optional local artwork,
-hunt configuration and catalog. Rebuild with both siblings for both embedded views. Generated game data and private deployment files stay local.
-Back up data/, .env.local and machine-specific setup separately.
+- `core/` composes the shell and browser bundle at API startup.
+- `integrations/registry.mjs` loads trusted local directories in menu order.
+- `server.mjs` owns the API, session token and service lifetime.
+- `gateway.mjs` owns the loopback proxy and document navigation.
+- `theme/` owns shared components and the mounted view lifecycle.
 
-## Before committing
+The ignored `integrations.local.json` holds an `adapters` array of paths. Relative
+paths resolve from that file. An absent default file starts the host without any
+adapters. `HUB_CONFIG` selects another registry. Restart the API and gateway
+together after registry changes, once any running jobs have finished.
 
-Run `sh .githooks/install` once per clone. Install Gitleaks before committing.
-The hooks scan staged files and outgoing history. New files are ignored by
-default. Review them before adding an exact !/path entry to .gitignore,
-including !/parent/ entries for any new directories. Review the staged diff for
-private data and locally generated assets before publishing.
+## Adapter contract
+
+Each directory supplies an `adapter.mjs`, a `view.json` and a `card.html` link.
+The manifest defines a unique `id`, `title`, exact `paths`, virtual `home`,
+`entry` script and menu `shortcuts`. Optional fields include a proxy `prefix`,
+`aliases`, `preview`, `styles`, `scene`, `infrastructure`, and a read-only `warm` path.
+Paths to source files are relative to the adapter. Keep configuration and secrets
+out of the manifest and frontend. Only browser-facing navigation metadata is sent
+to the page.
+
+The module exports `create({root, token, ChatBridge, handleChat})` returning
+`handle(req,res,url,send)` and optional `close()` and `status` properties.
+Return true after handling an API request, false to continue. An optional
+`gateway(context)` returns false to pass through. The gateway serves the shell
+for direct navigation and forwards fragment requests to the tool. A transform
+function can adapt a standalone entry before it is wrapped for its mounted pane.
+
+Adapters run as trusted code with local process privileges. Never use a registry
+from an untrusted source. Keep the running service private. Local settings, logs,
+job state, generated bundles and licensed artwork are excluded from Git.
+
+## Development
+
+Use Node 24 or later. Run `node server.mjs` and `node gateway.mjs` in separate
+terminals. The default gateway listens on http://127.0.0.1:8788.
+Run `node --test integrations/*.test.mjs theme/app-routes.test.mjs` for host checks.
+Run `python3 theme/build-theme.py` after changing theme sources. Generated
+compatibility files in `public/` are local. Edit the owners in `core/` or the
+appropriate adapter instead.
+
+Run `sh .githooks/install` per checkout and install Gitleaks. Review every new
+source path before adding it to the exact allowlist in `.gitignore`.

@@ -17,11 +17,7 @@ html body :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{o
 html body .app-screen[data-pointer-focused]:focus{outline:none}
 html body input[type=checkbox],html body input[type=radio]{accent-color:var(--hub-yellow)}
 html body summary{color:var(--hub-text)}
-html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column,.number-dialog){background:linear-gradient(120deg,#101a3b,#080e26);border:1px solid var(--hub-line);border-radius:8px;box-shadow:inset 0 0 0 3px #5260ac14;color:var(--hub-text)}
 html body :is(.pill,.tag,.small-pill){background:#111b3d;border:1px solid #485588;color:var(--hub-muted);border-radius:4px}
-html body :is(.muted,.number-detail,.finance-note,.finance-row small,.section-title>span,.job time){color:var(--hub-muted)}
-html body :is(th,td,.finance-row,.job){border-color:#303d70}
-html body :is(.error,#error,#chat-error,#eo-error,.negative,.finance-negative){color:#ffaea3}
 html body .positive{color:#9ce6bb}
 html body pre{background:#050a1b;color:#c2cbe6;border:1px solid #303d70;border-radius:4px}
 html body .empty{border-color:#485588;color:var(--hub-muted)}
@@ -32,7 +28,6 @@ body::before{inset:-55%;background-image:repeating-linear-gradient(0deg,transpar
 body::after{inset:-15% -25% -25% 5%;border:2px solid #8d9ff14d;border-radius:50%;box-shadow:0 0 0 65px #5869ca0a,0 0 0 130px #5869ca12,inset 0 0 90px #576df01c;animation:hub-orbit 32s ease-in-out infinite alternate}
 @keyframes hub-grid-drift{from{transform:perspective(950px) rotateX(14deg) rotateY(-18deg) rotateZ(-12deg) translate3d(0,0,0)}to{transform:perspective(950px) rotateX(14deg) rotateY(-18deg) rotateZ(-12deg) translate3d(98px,98px,0)}}
 @keyframes hub-orbit{from{transform:rotate(-35deg) scale(.95)}to{transform:rotate(30deg) scale(1.1)}}
-html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column){background:linear-gradient(125deg,#12224d99,#060d2280);backdrop-filter:blur(5px)}
 html body [hidden]{display:none!important}
 html body main{min-height:0}
 .screen-host{display:flex!important;flex-direction:column;min-height:0;flex:1;overflow:hidden;gap:10px}

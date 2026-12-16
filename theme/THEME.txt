@@ -26,4 +26,4 @@ App screens update (November 24, 2026):
 - Hub finance uses Summary/Categories/Expenses/Data; Computer uses Computer/Activity. EO uses Watch/Tasks/Stats/Codex, with Totals/Activity/Items inside Stats.
 - Music uses Add/Trim/Details/Discover/Saved; Trim has Waveform/Cut/Fades, and discovery pages recommendations. Preserve DOM nodes when switching to retain edits and controller listeners.
 - Full Finance uses its existing page lifetime and section selector; keep deep-link reveal and cleanup handlers.
-- Navigation code lives in public/app.js, public/endless.js, Music static/app.js, and Finance static/tabs.js. CSS rebuild does not replace these scripts.
+- Navigation code lives in core/menu.js, the game adapter entry, Music static/app.js, and Finance static/tabs.js. CSS rebuild does not replace these scripts.

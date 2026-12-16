@@ -1,6 +1,6 @@
 # Original menu background renderer
 
-The live app renders the locally extracted `MnMaAll.usd` scene through a small noclip-based WebGL2 adapter. It is geometry plus animated transforms/materials, not a video. The canonical runtime is `../melee-background.js`; `../build-theme.py` distributes it and the local assets to Hub, Music Add and Finance.
+The live app renders the locally extracted `MnMaAll.usd` scene through a small noclip-based WebGL2 adapter. It is geometry plus animated transforms/materials, not a video. The canonical runtime is `../melee-background.js`; `../build-theme.py` distributes it and the local assets to Hub, Audio and Finance.
 
 ## Rebuild
 
@@ -66,7 +66,7 @@ Display E/F/H/I/L/T/i/l and SIS E/F/H/I/L/T/i/l have straight source-proportione
 
 ## Retired menu audio
 
-Menu music and its player are removed. Audio extraction research is archived under `docs/design/history/2026-11-30-retired-menu-audio.md`; it is not part of the distributed UI. Song preview/editing audio remains in Music Add.
+Menu music and its player are removed. Audio extraction research is archived under `docs/design/history/2026-11-30-retired-menu-audio.md`; it is not part of the distributed UI. Song preview/editing audio remains in Audio.
 
 ## Feature scene source tracks
 

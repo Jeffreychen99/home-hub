@@ -35,14 +35,14 @@ Consequently, cloning alone gives us useful logic and named asset relationships,
 
 ## Recommended implementation sequence
 
-1. Create a small shared animation/state module for Hub and feature controls. Derive its tracks and transitions from source evidence; document any remaining approximations. Consolidate the two existing renderers (`public/app.js` main menu and `theme/controls.js` subpages) around shared geometry/tokens while preserving contextual sizing.
+1. Create a small shared animation/state module for Hub and feature controls. Derive its tracks and transitions from source evidence; document any remaining approximations. Consolidate the two existing renderers (`core/menu.js` main menu and `theme/controls.js` subpages) around shared geometry/tokens while preserving contextual sizing.
 2. Adapt the original camera math and input response behind the existing pointer-drag interaction. Preserve touch scrolling where needed, reduced motion, auto-centering, keyboard navigation and stable hit targets. Compare the camera model against Dolphin rather than merely copying its angle constants onto a flat CSS transform.
 3. Inspect `MnMaAll` asset structures and animation playback timing from available local game data. Map the named joints/channels to the observed circle, glow, background and preview panel. Only then replace guessed pulse cadence, geometry, lettering and shader/material behavior with measured data or independently authored equivalents.
 4. Validate one complete button and preview sequence against Dolphin at equal scale before propagating changes. Preserve the approved baseline until each replacement is visually better. Document observations separately from assumptions.
 
 ## Current files to revisit
 
-- `public/app.js`: `buttonGeometry`, `selectMenu`, and the pointer-drag IIFE.
+- `core/menu.js`: `buttonGeometry`, `selectMenu`, and the pointer-drag IIFE.
 - `theme/controls.js`: the duplicate silhouette renderer and automatic decoration of controls.
 - `theme/hub.css`: final button/text rules, `selection-circle-wave`, background/preview effects, and main-stage perspective.
 - `theme/controls.css`: `hc-wave`, `hc-glint`, selected colors, and contextual lettering.

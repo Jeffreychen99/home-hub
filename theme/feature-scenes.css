@@ -1,0 +1,134 @@
+/* Named Melee compositions. This final layer supersedes generic rounded cards. */
+html body:where([data-melee-scene]:not([data-melee-scene=home])),html body .style-scene-sample[data-style-scene=event]{--scene-line:#809ac7;--scene-fill:#253c70;--scene-text:#d8e0ed;--scene-accent:#e1ae2e}
+html body[data-melee-scene=options],html body .style-scene-sample[data-style-scene=options]{--scene-line:#bc943e;--scene-fill:#795b1f}
+html body[data-melee-scene=gallery]{--scene-line:#8cc87a;--scene-fill:#365d37;background:#010116}
+html body[data-melee-scene=stage],html body .style-scene-sample[data-style-scene=stage]{--scene-line:#b9aad3;--scene-fill:#4f345f}
+html body[data-melee-scene=stage]{background:#0d0622}
+html body[data-melee-scene=character],html body .style-scene-sample[data-style-scene=character]{--scene-line:#909ca5;--scene-fill:#48515b}
+html body[data-melee-scene=character]{background:#030e1b}
+html body[data-melee-scene=gallery] .melee-background,html body[data-melee-scene=stage] .melee-background,html body[data-melee-scene=character] .melee-background{visibility:hidden}
+html body[data-melee-scene=gallery]::before,html body[data-melee-scene=gallery]::after{display:none}
+html body[data-melee-scene=character]::before{animation:none;transform:none;inset:0;opacity:.4;background:repeating-linear-gradient(40deg,transparent 0 80px,#1a283733 81px 86px,transparent 88px 94px),repeating-linear-gradient(-40deg,transparent 0 80px,#24334755 81px 86px,transparent 88px 94px)}
+html body[data-melee-scene=character]::after{display:none}
+html body[data-melee-scene=stage]::before{inset:0;transform:none;animation:none;opacity:.2;background:repeating-linear-gradient(0deg,transparent 0 31px,#b5adbe66 32px 33px),repeating-linear-gradient(90deg,transparent 0 31px,#b5adbe66 32px 33px)}
+html body[data-melee-scene=stage]::after{inset:0;border:0;box-shadow:none;transform:none;animation:none;background:linear-gradient(#10042cdd,#08091bf0),url('melee-assets/stage-light.png') center/cover;opacity:1}
+html body:not([data-melee-scene=home]) .melee-scene-root{position:relative;isolation:isolate;border:1px solid var(--scene-line);border-radius:0 14px 14px 0;margin-top:16px!important;margin-bottom:8px!important;padding:0 18px 8px!important;gap:8px;min-height:0}
+html body:not([data-melee-scene=home]) .melee-scene-root::before{display:none!important}
+html body .melee-scene-title{display:flex;flex:none;align-self:flex-start;align-items:center;gap:0;min-height:38px;max-width:100%;margin:-15px 0 2px 12px;color:var(--scene-text);font:30px/1.12 MeleeMenu,MeleeSIS,sans-serif;transform:skewX(-10deg);z-index:2}
+html body .melee-scene-title>span{padding:5px 18px 5px 4px;background:#050919}
+html body .melee-scene-title>strong:empty{display:none}
+html body .melee-scene-title>strong{font:inherit;padding:5px 30px 5px 18px;border:1px solid var(--scene-line);border-left:5px double var(--scene-line);background:var(--scene-fill);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);margin-left:-10px}
+html body .scene-caption-source{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important}
+html body:not([data-melee-scene=home]) :is(.card,.finance-panel,.editor,.details,.discovery-column,.chat-panel){background:#040919a6!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body:not([data-melee-scene=home]) :is(.card,.finance-panel) :is(.card,.finance-panel){background:transparent!important}
+html body .melee-scene-root .screen-stack{padding-top:5px}
+html body .melee-scene-root>.screen-nav{border-top:1px solid var(--scene-line);gap:12px}
+html body .melee-row{position:relative!important;display:flex!important;align-items:center;justify-content:flex-start!important;min-height:42px!important;flex:none!important;padding:7px 16px 7px 28px!important;border:1px solid #8aa6c45c!important;border-radius:0!important;background:#020815a6!important;color:#d6dce5!important;text-align:left!important;font:22px/1.1 MeleeMenu,MeleeSIS,sans-serif!important;transform:none!important;box-shadow:none!important;cursor:pointer;margin:0!important}
+html body .melee-row:is(:hover,:focus-visible,[aria-current=page],[aria-current=true],[aria-selected=true]){background:linear-gradient(90deg,#d4a224de,#98741a99)!important;color:#070b13!important;border-color:#e4c553!important;outline-offset:2px}
+html body .melee-row::before{content:'';position:absolute;left:9px;top:50%;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:0}
+html body .melee-row:is([aria-current=page],[aria-current=true],[aria-selected=true])::before{opacity:1}
+html body .melee-row>:is(.native-button-art,.hub-control-art){display:none!important}
+html body .melee-row .hub-control-label{font:inherit!important;transform:none!important;text-shadow:none!important;-webkit-text-stroke:0!important;white-space:nowrap!important}
+html body[data-melee-scene=event] #app-content #overview{padding:8px 10px!important}
+html body[data-melee-scene=event] :is(.mover-row,.account-line){border-bottom:1px solid #8198bb60;padding:9px 8px!important;transition:background-color 90ms}
+html body[data-melee-scene=event] :is(.mover-row,.account-line):hover{background:#3b52753d}
+html body[data-melee-scene=event] #overview :is(.warning,.value-scope){background:transparent!important;border-radius:0;border-width:1px 0 0!important}
+html body[data-melee-scene=event] #overview .portfolio-chart{border-top:1px solid #8198bb60}
+html body[data-melee-scene=options] .melee-scene-root :is(input:not([type=checkbox]):not([type=range]),select,textarea){border-radius:0!important;background:#030713!important;border-color:#b4964e80!important;box-shadow:none!important}
+html body[data-melee-scene=options] .melee-scene-root :is(input,select,textarea):focus{outline:2px solid #efcf59;outline-offset:1px}
+html body[data-melee-scene=options] .melee-scene-root :is(form,.eo-controls,.time-inputs,.fade-inputs){max-width:100%}
+html body[data-melee-scene=options] .melee-scene-root label:focus-within{color:#ffdc64}
+/* Character Select: game stage + a separate, red player/session tray. */
+html body[data-melee-scene=character] .eo-watch-sidebar{position:relative;background:linear-gradient(#24131fdb,#090e1be8),url('melee-assets/character-tray.png') center/100% 100%!important;border:1px solid #a6adb2!important;border-top:5px solid #8d4049!important;border-radius:0!important;padding:22px 18px 14px!important;box-shadow:inset 0 0 0 3px #121820,0 0 0 2px #3b414c!important}
+html body[data-melee-scene=character] .eo-watch-sidebar::before{content:'SESSION';position:absolute;left:12px;top:0;background:#7a313b;border:1px solid #bbc0c7;padding:2px 10px;color:#f4d66a;font:14px MeleeMenu,sans-serif;transform:skewX(-10deg)}
+html body[data-melee-scene=character] .spectator-shell{border:2px solid #6b747f;box-shadow:0 0 0 3px #0a1019;padding:0!important;background:#02080f}
+html body[data-melee-scene=character] .eo-hud{gap:4px;padding:4px}
+html body[data-melee-scene=character] .eo-vital{border-radius:0!important;background:#10151ddf!important;border-color:#aab1b8!important}
+html body[data-melee-scene=character] .eo-metrics dd{color:#f2d56c}
+html body[data-melee-scene=character] .eo-watch-sidebar #eo-loot{font-size:14px}
+html body[data-melee-scene=character] .eo-stop-row{padding-top:12px;border-top:1px solid #919ba655}
+/* Gallery: the selected audio is the subject, metadata is the quiet right pane. */
+html body[data-melee-scene=gallery] #screen-details>.details{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:1120px;height:100%;align-items:center;padding:20px!important;background:transparent!important}
+html body[data-melee-scene=gallery] #details-title{display:none}
+html body[data-melee-scene=gallery] #details-form{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;width:100%}
+html body[data-melee-scene=gallery] #details-form>:is(button,.form-rule,.checkbox-label){grid-column:1/-1}
+html body[data-melee-scene=gallery] #details-form :is(input,select){width:100%;margin:0;border-radius:0;background:#040815;border:1px solid #628460;font:16px MeleeSIS,sans-serif;padding:12px}
+html body[data-melee-scene=gallery] .track-gallery{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;margin:0}
+html body[data-melee-scene=gallery] .track-gallery canvas{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2/1;background:#040716;border:1px solid #496344}
+html body[data-melee-scene=gallery] .track-gallery figcaption{display:flex;flex-direction:column;text-align:center;gap:10px;margin-top:22px;font:20px MeleeSIS,sans-serif}
+html body[data-melee-scene=gallery] .track-gallery strong{font:36px MeleeMenu,sans-serif;color:#ffca00}
+/* Stage Select: source tile corners and a thin divided frame, not menu rails. */
+html body[data-melee-scene=stage] .melee-scene-root{border:5px double #a69db5;border-radius:16px!important}
+html body[data-melee-scene=stage] #discover{background:transparent!important;border:0!important;padding:8px!important}
+html body[data-melee-scene=stage] .discovery-column{min-width:0;padding:12px!important;overflow-wrap:anywhere}
+html body[data-melee-scene=stage] .discovery-column>h3{margin:0 0 4px;font-size:21px;color:#ffdc65}
+html body[data-melee-scene=stage] .discovery-description{margin:0 0 10px;font-size:14px;color:#bbc4d7}
+html body[data-melee-scene=stage] .discovery-song{border-top:1px solid #a79bb455}
+html body[data-melee-scene=stage] .discovery-note{margin:8px 0;color:#bbc4d7}
+html body[data-melee-scene=stage] #youtube-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-content:start}
+html body[data-melee-scene=stage] .youtube-result{display:flex;flex-direction:column;align-items:stretch;border-radius:0;border:1px solid #a89db7;background:#070a1acf;margin:0;padding:10px;gap:10px}
+html body[data-melee-scene=stage] .youtube-result img{border-radius:0;width:100%;max-height:150px;object-fit:cover}
+html body[data-melee-scene=stage] .youtube-result .youtube-use{align-self:center;width:170px;margin-top:auto}
+/* Codex uses a list + conversation, without competing framed cards. */
+html body.codex-view #chat.melee-scene-root{margin:0!important;padding:0!important;border:0;border-radius:0;background:#040919f2}
+html body.codex-view #session-sidebar{background:#0b1422;border:1px solid #8297b0;border-radius:0}
+html body.codex-view .chat-panel{background:#030817!important;border:0!important}
+html body.codex-view #chat-messages{background:transparent!important}
+html body.codex-view #chat-messages .message{border-radius:0!important}
+@media(max-width:700px){
+ html body:not([data-melee-scene=home]) .melee-scene-root{margin:16px 6px 5px!important;padding:0 8px 3px!important;width:auto!important;max-width:calc(100% - 12px)}
+ html body .melee-scene-title{font-size:22px;min-height:34px;margin:-14px 0 0 4px}
+ html body .melee-scene-title>span{padding-right:12px}html body .melee-scene-title>strong{padding:5px 18px 5px 13px}
+ html body .melee-scene-root>.screen-nav{gap:5px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ html body[data-melee-scene=character] #screen-watch{padding:4px;gap:16px;overflow:auto}
+ html body[data-melee-scene=character] .eo-watch-sidebar{padding:18px 14px 12px!important;margin-top:7px;min-height:340px}
+ html body[data-melee-scene=stage] #youtube-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body[data-melee-scene=stage] .youtube-result{padding:7px;gap:7px}html body[data-melee-scene=stage] .youtube-result .youtube-use{width:100%;font-size:15px!important}
+ html body[data-melee-scene=gallery] #screen-details>.details{display:flex!important;flex-direction:column;align-items:stretch;gap:18px;height:auto;padding:10px!important}
+ html body[data-melee-scene=gallery] .track-gallery canvas{max-height:120px;object-fit:contain}
+ html body[data-melee-scene=gallery] .track-gallery figcaption{margin-top:10px;font-size:15px}
+ html body[data-melee-scene=gallery] .track-gallery strong{font-size:26px}
+ html body[data-melee-scene=gallery] #details-form{grid-template-columns:80px minmax(0,1fr);gap:8px;font-size:13px}
+ html body[data-melee-scene=gallery] #details-form :is(input,select){min-height:42px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){html body .melee-data-row{transition:none}}
+/* These backgrounds replace the main-menu scene, even after its renderer is ready. */
+html body[data-melee-scene=gallery]{background:#010116!important}
+html body[data-melee-scene=character]{background:#030e1b!important}
+html body[data-melee-scene=stage]{background:#0d0622!important}
+body[data-melee-scene=character]::before,body[data-melee-scene=stage]::before,body[data-melee-scene=stage]::after{display:block!important}
+
+html body[data-melee-scene=options] #search-form{display:grid!important;grid-template-columns:110px minmax(0,1fr);gap:0;max-width:680px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:28px auto 10px!important}
+html body[data-melee-scene=options] #search-form label{position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important;overflow:visible!important;display:flex;align-items:center;padding:12px 16px;margin:0;background:#27303c80;border-bottom:1px solid #8a7d5855;font:22px MeleeMenu,sans-serif}
+html body[data-melee-scene=options] #search-form :is(input,select){width:100%;max-width:none!important;min-width:0;min-height:56px;background:#030713!important;border:1px solid #ad904b70!important;padding:12px 16px!important;font:18px MeleeSIS,sans-serif;box-sizing:border-box}
+html body[data-melee-scene=options] #search-form .search-icon{display:none}
+html body[data-melee-scene=options] #search-form #find{grid-column:2!important;justify-self:end;width:210px!important;margin-top:18px}
+html body[data-melee-scene=options] #upload-row{width:min(100%,680px)!important}
+@media(max-width:700px){html body[data-melee-scene=options] #search-form{grid-template-columns:75px minmax(0,1fr);margin-top:18px!important}html body[data-melee-scene=options] #search-form label{padding:10px 6px;font-size:17px}html body[data-melee-scene=options] #search-form :is(input,select){font-size:15px;padding:8px!important;min-height:50px}html body[data-melee-scene=options] #search-form #find{grid-column:1/-1!important;width:210px!important}html body[data-melee-scene=stage] .song-tile>span{font-size:16px!important}}
+html body:not([data-melee-scene=home]) .melee-scene-root main::before{display:none!important}
+html body[data-melee-scene=event] .melee-background,html body[data-melee-scene=options] .melee-background{opacity:.38}
+html body[data-melee-scene=event] #overview,html body[data-melee-scene=event] #monthly-progress{background:#04091bd9!important}
+html body[data-melee-scene=event] .mover-row{padding-block:5px!important;font-size:14px}
+@media(max-width:1099px){html body .finance-screen-host>.screen-nav>.melee-row{display:none!important}}
+@media(max-width:700px){html body .melee-scene-title{font-size:22px}html body[data-melee-scene=event] .mover-row{font-size:13px}}
+html body[data-melee-scene=options] .melee-scene-root details>summary{border-radius:0!important;border:1px solid #a9925c80;background:#101521b8;min-height:42px;padding:10px 16px;box-sizing:border-box}
+html body[data-melee-scene=options] .melee-scene-root details[open]>summary{background:#8f702c70;color:#f3d97e}
+html body[data-melee-scene=gallery] #details-form>label{font:14px MeleeSIS,sans-serif;letter-spacing:0;color:#b8cbb3}
+html body[data-melee-scene=gallery] #details-form>:is(#save,#save-only){width:min(100%,290px);min-height:46px;justify-self:center;font-size:21px!important}
+html body[data-melee-scene=gallery] #details-form #save-only .hub-control-label{font-size:19px!important}
+html body[data-melee-scene=options] .editor-title h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+html body .session-row.melee-row{display:block!important;overflow:hidden!important;text-overflow:ellipsis;white-space:nowrap!important;font-size:17px!important;min-height:44px!important;padding-left:24px!important}
+html body.codex-view .chat-message.user{border-radius:0!important;background:#16243a!important;border-left:2px solid #697d9b}
+html body.codex-view :is(#session-search,#session-project){border-radius:0!important;border-color:#8198b5;background:#050b17}
+html body:not([data-melee-scene=home]) button.hub-control:not(.hub-compact):not(.melee-row):not([aria-controls]){min-width:145px}
+@media(max-width:700px){html body[data-melee-scene=event] .mover-row{font-size:13px}}
+@media(min-width:1100px){html body #app-content.melee-scene-root{width:calc(100% - 32px);margin-inline:auto}}
+
+/* Static family patterns are fallback only; the retained renderer owns source motion. */
+html body:is([data-melee-scene=character],[data-melee-scene=stage]) .melee-background{visibility:hidden}
+html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage]) .melee-background{visibility:visible}
+html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage])::before,html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage])::after{display:none!important}
+html body[data-melee-scene=gallery] .melee-background{visibility:hidden}
+
+html.melee-feature-background-ready,html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage]){background:transparent!important}

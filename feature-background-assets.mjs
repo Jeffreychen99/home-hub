@@ -1,0 +1,3 @@
+import {readFile} from 'node:fs/promises';
+const names=new Set(['/melee-assets/character-background.dat','/melee-assets/stage-background.dat']);
+export async function handleFeatureBackground(req,res,url){if(!names.has(url.pathname))return false;if(req.method!=='GET'){res.writeHead(405);res.end();return true;}try{const gzip=/\bgzip\b/.test(req.headers['accept-encoding']||'');const bytes=await readFile(new URL('./public'+url.pathname+(gzip?'.gz':''),import.meta.url));res.writeHead(200,{'Content-Type':'application/octet-stream','Cache-Control':'private, max-age=3600','Vary':'Accept-Encoding',...(gzip?{'Content-Encoding':'gzip'}:{})});res.end(bytes);}catch{res.writeHead(404);res.end();}return true;}

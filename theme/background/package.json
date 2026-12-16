@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "fzstd": "^0.1.1",
+    "gl-matrix": "^3.4.4",
+    "reflect-metadata": "^0.2.2",
+    "webm-muxer": "^5.1.4"
+  },
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test motion.test.mjs",
+    "fonts": "python3 build-fonts.py"
+  }
+}

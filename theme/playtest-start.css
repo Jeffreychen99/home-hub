@@ -1,0 +1,9 @@
+/* Original match-start artwork stays within the game; HUD and actions stay usable. */
+.melee-start-cue{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.melee-start-cue[hidden]{display:none}
+.melee-start-cue canvas{display:block;width:min(100%,640px);height:auto;max-height:100%;aspect-ratio:4/3;object-fit:contain;image-rendering:auto}
+.melee-start-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.style-start-sample{position:relative;aspect-ratio:4/3;max-width:480px;width:100%;background:#080e24;overflow:hidden}
+
+/* A live start cue and stream placeholders are mutually exclusive. */
+.eo-viewer[data-start-cue=playing] :is(#eo-empty,#eo-status){display:none!important}

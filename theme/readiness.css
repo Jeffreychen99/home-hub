@@ -1,0 +1,6 @@
+/* Do not expose fallback geometry and then replace it with native geometry. */
+html:not([data-ui-ready]){background:#05091b;color-scheme:dark}
+html:not([data-ui-ready]) body{opacity:0;pointer-events:none;animation:hub-boot-failsafe 1ms step-end 2500ms forwards}
+html[data-ui-controller] body[data-active-view=home]:not([data-home-presentation]) main{visibility:hidden}
+html body[data-melee-presentation=fallback] .native-button-art{display:none!important}
+@keyframes hub-boot-failsafe{to{opacity:1;pointer-events:auto}}

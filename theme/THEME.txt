@@ -1,0 +1,29 @@
+CURRENT DESIGN HANDOFF: See ../docs/design/DESIGN.md, STYLE.md and IMPLEMENTATION.md. The historical notes below contain superseded menu geometry and tab descriptions.
+
+Home Hub — Melee theme
+
+Canonical shared styles live in home-hub/theme/theme.css. Tool adapters are
+hub.css, music.css and finance.css in the same directory. After editing them,
+run python3 theme/build-theme.py from home-hub. It preserves each app's layout
+CSS and replaces only the marked theme block. Reload open pages afterward.
+
+Home uses one-tap links, a CSS menu silhouette, selected/focus states and a
+shared description. All tool pages use quieter opaque navy panels over the
+same grid. Reduced-motion preferences disable transitions. Display typography
+uses device fonts (Arial Narrow / Avenir Next Condensed); no remote fonts or
+images are required. Music's canvas waveform palette is in its app.js.
+
+Endless retains its existing read-only spectator and explicit Start/Stop
+controls. Styling does not start playtests, send chat messages or change data.
+The live game's original artwork is not recolored. Finance's chart categories
+and gain/loss semantics are retained, including all scopes and calculations.
+
+
+
+App screens update (November 24, 2026):
+- The shared background animates its wireframe and orbit layers, with reduced-motion support. Main menu panels use translucent fills.
+- The document fits the viewport; app-screen panels own overflow for long messages, records, and unusually short screens. Do not globally disable their overflow or hide unreachable content.
+- Hub finance uses Summary/Categories/Expenses/Data; Computer uses Computer/Activity. EO uses Watch/Tasks/Stats/Codex, with Totals/Activity/Items inside Stats.
+- Music uses Add/Trim/Details/Discover/Saved; Trim has Waveform/Cut/Fades, and discovery pages recommendations. Preserve DOM nodes when switching to retain edits and controller listeners.
+- Full Finance uses its existing page lifetime and section selector; keep deep-link reveal and cleanup handlers.
+- Navigation code lives in public/app.js, public/endless.js, Music static/app.js, and Finance static/tabs.js. CSS rebuild does not replace these scripts.

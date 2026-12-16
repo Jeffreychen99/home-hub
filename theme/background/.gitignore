@@ -1,0 +1,6 @@
+node_modules/
+bundle-inputs.json
+*.dat
+*.usd
+local-artwork/
+.artwork-extractor.mjs

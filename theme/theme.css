@@ -1,0 +1,77 @@
+/* Shared Home Hub theme: Melee-inspired surfaces, type and interaction states. */
+:root{color-scheme:dark;--hub-bg:#05091b;--hub-panel:#0b1230;--hub-inset:#060b20;--hub-line:#4b59b0;--hub-muted:#adb7d7;--hub-text:#f1efdf;--hub-gold:#d8ac42;--hub-yellow:#ffda16;--hub-display:'Arial Narrow','Avenir Next Condensed',Impact,sans-serif;--paper:var(--hub-bg);--white:var(--hub-panel);--ink:var(--hub-text);--muted:var(--hub-muted);--line:#303d70;--green:var(--hub-yellow);--deep:#0b1230;--accent:#7b8be8}
+html{min-height:100%;background:var(--hub-bg);scrollbar-color:#485797 #080e24}
+html body{isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 80% 20%,#23387355,transparent 55%),var(--hub-bg);color:var(--hub-text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px}
+body::before{content:'';position:fixed;inset:-15% -10%;z-index:-2;pointer-events:none;background-image:repeating-linear-gradient(0deg,transparent 0 37px,#6678bd24 38px 39px),repeating-linear-gradient(90deg,transparent 0 37px,#6678bd24 38px 39px);transform:perspective(850px) rotateY(-12deg) rotateZ(-7deg) scale(1.12);mask-image:linear-gradient(#000b,#0006)}
+body::after{content:'';position:fixed;inset:8% -12% 16% 30%;border:1px solid #6574ce32;border-radius:48%;box-shadow:0 0 35px #6070ff12,inset 0 0 35px #6070ff12;transform:rotate(-30deg);z-index:-1;pointer-events:none}
+html body h1{font-family:var(--hub-display);font-style:italic;font-weight:800;letter-spacing:.01em;color:var(--hub-text);font-size:clamp(32px,5vw,52px)}
+html body h2,html body h3{color:var(--hub-text)}
+html body a{color:#e8c665}html body a:hover{color:#ffe56c}
+html body p,html body label,html body small{color:var(--hub-muted)}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),html body textarea,html body select{background:var(--hub-inset);color:var(--hub-text);border:1px solid #485588;border-radius:5px;font-size:16px;min-height:44px;accent-color:var(--hub-yellow)}
+html body input::placeholder,html body textarea::placeholder{color:#8f9abd}
+html body button,html body .button,html body input[type=submit],html body input[type=button]{background:#111b40;color:var(--hub-text);border:1px solid #6171c0;border-radius:5px;min-height:44px;padding:10px 16px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:inset 0 1px #93a1ee22;cursor:pointer}
+html body button:hover:not(:disabled),html body .button:hover,html body input[type=submit]:hover:not(:disabled){background:#22305b;color:#ffe269;border-color:#d8ac42;filter:none}
+html body button:disabled{opacity:.45;cursor:not-allowed}
+html body :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--hub-yellow);outline-offset:4px}
+html body .app-screen[data-pointer-focused]:focus{outline:none}
+html body input[type=checkbox],html body input[type=radio]{accent-color:var(--hub-yellow)}
+html body summary{color:var(--hub-text)}
+html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column,.number-dialog){background:linear-gradient(120deg,#101a3b,#080e26);border:1px solid var(--hub-line);border-radius:8px;box-shadow:inset 0 0 0 3px #5260ac14;color:var(--hub-text)}
+html body :is(.pill,.tag,.small-pill){background:#111b3d;border:1px solid #485588;color:var(--hub-muted);border-radius:4px}
+html body :is(.muted,.number-detail,.finance-note,.finance-row small,.section-title>span,.job time){color:var(--hub-muted)}
+html body :is(th,td,.finance-row,.job){border-color:#303d70}
+html body :is(.error,#error,#chat-error,#eo-error,.negative,.finance-negative){color:#ffaea3}
+html body .positive{color:#9ce6bb}
+html body pre{background:#050a1b;color:#c2cbe6;border:1px solid #303d70;border-radius:4px}
+html body .empty{border-color:#485588;color:var(--hub-muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Moving wireframe backdrop, shared across app screens. */
+html body{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 70% 20%,#1a367650,transparent 65%),#030718}
+body::before{inset:-55%;background-image:repeating-linear-gradient(0deg,transparent 0 47px,#718bd740 48px 49px),repeating-linear-gradient(90deg,transparent 0 47px,#718bd740 48px 49px);mask-image:radial-gradient(ellipse,#000c,#0003 70%);animation:hub-grid-drift 48s linear infinite}
+body::after{inset:-15% -25% -25% 5%;border:2px solid #8d9ff14d;border-radius:50%;box-shadow:0 0 0 65px #5869ca0a,0 0 0 130px #5869ca12,inset 0 0 90px #576df01c;animation:hub-orbit 32s ease-in-out infinite alternate}
+@keyframes hub-grid-drift{from{transform:perspective(950px) rotateX(14deg) rotateY(-18deg) rotateZ(-12deg) translate3d(0,0,0)}to{transform:perspective(950px) rotateX(14deg) rotateY(-18deg) rotateZ(-12deg) translate3d(98px,98px,0)}}
+@keyframes hub-orbit{from{transform:rotate(-35deg) scale(.95)}to{transform:rotate(30deg) scale(1.1)}}
+html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column){background:linear-gradient(125deg,#12224d99,#060d2280);backdrop-filter:blur(5px)}
+html body [hidden]{display:none!important}
+html body main{min-height:0}
+.screen-host{display:flex!important;flex-direction:column;min-height:0;flex:1;overflow:hidden;gap:10px}
+.screen-stack{flex:1;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.app-screen{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px;outline-offset:-3px!important}
+.screen-nav{display:flex;flex:none;gap:6px;padding:8px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid #6176bb70;z-index:5}
+html body .screen-nav button{flex:1;min-width:0;padding:9px 8px;min-height:44px;border-radius:3px;background:#0b1731b8;font-size:13px;box-shadow:none}
+html body .screen-nav button[aria-current=page]{background:#cfae4070;border-color:#ffe184;color:#fff4ba;box-shadow:inset 0 -3px #ffdc70}
+.screen-heading{flex:none}.screen-next{margin-top:12px}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+@media(max-height:550px){html body h1{font-size:28px}html body .screen-nav{padding:3px 0}html body .screen-heading{margin:0}}
+/* The reference uses a dim gray-blue grid and diagonal blue light, not bright purple or warm glass. */
+:root{--hub-bg:#020514;--hub-gold:#bd8e24;--hub-yellow:#ffce00;--hub-text:#d0d2de;--hub-line:#394d99}
+html body{background:repeating-linear-gradient(154deg,transparent 0 22px,#142e7630 24px 27px,transparent 30px 48px),radial-gradient(ellipse at 20% 40%,#08184a80,transparent 65%),#020514}
+body::before{background-image:repeating-linear-gradient(0deg,transparent 0 43px,#7180913b 44px 46px),repeating-linear-gradient(90deg,transparent 0 43px,#7180913b 44px 46px);mask-image:linear-gradient(#000c,#000a);animation:hub-reference-grid 55s linear infinite}
+body::after{border-color:#6c72a23b;box-shadow:0 0 28px #6668bf30,inset 0 0 24px #6468aa20;opacity:.6}
+@keyframes hub-reference-grid{from{transform:perspective(1200px) rotateY(8deg) rotateZ(-2deg) translate3d(0,0,0)}to{transform:perspective(1200px) rotateY(8deg) rotateZ(-2deg) translate3d(92px,46px,0)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+
+/* Live Melee reference: moving light paths behind a separate wireframe plane. */
+html body{background:#020514}
+body::before{inset:-35%;mask-image:none;opacity:.7;animation:hub-wire-camera 18s ease-in-out infinite alternate;will-change:transform}
+body::after{inset:-35%;border:0;border-radius:0;opacity:.85;box-shadow:none;background:radial-gradient(ellipse at 63% 60%,transparent 0 27%,#7b80e044 27.3%,transparent 28%,transparent 33%,#6479d54d 33.3%,transparent 34%),repeating-linear-gradient(153deg,transparent 0 25px,#254eb63d 27px,#12276328 30px,transparent 34px 67px),radial-gradient(ellipse at 75% 40%,#194aa34a,transparent 50%);animation:hub-light-stream 9s ease-in-out infinite alternate;will-change:transform;background-size:100% 100%,100% 100%,100% 100%}
+@keyframes hub-wire-camera{from{transform:perspective(950px) rotateY(-9deg) rotateX(4deg) rotateZ(-3deg) translate3d(-32px,-20px,0)}to{transform:perspective(950px) rotateY(10deg) rotateX(-5deg) rotateZ(3deg) translate3d(35px,26px,0)}}
+@keyframes hub-light-stream{0%{transform:translate3d(-5%,4%,0) rotate(-8deg) scale(1.03);filter:hue-rotate(0deg)}50%{transform:translate3d(3%,-3%,0) rotate(3deg) scale(1.12)}100%{transform:translate3d(7%,-6%,0) rotate(12deg) scale(1.02);filter:hue-rotate(15deg)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important;will-change:auto}}
+
+/* Keep transformed decorative planes from extending the document viewport. */
+html{overflow:hidden}
+
+/* Flat lettering throughout; light belongs to the surrounding artwork. */
+html body,html body *{text-shadow:none!important}
+
+/* Shared return affordance. */
+html body :is(a.brand,.app-tabs a.hub-return,.codex-toolbar a) {
+  display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;
+  border:1px solid #6f82c878;border-radius:5px;background:#101c3db3;
+  font-weight:850;color:#ecedfb;text-decoration:none;
+}
+html body :is(a.brand,.app-tabs a.hub-return,.codex-toolbar a):hover {
+  border-color:#d4b33c;color:#ffdd63;
+}

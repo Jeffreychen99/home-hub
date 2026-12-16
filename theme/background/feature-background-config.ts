@@ -1,0 +1,2 @@
+/* Extracted from the locally supplied scene descriptors. */
+export const featureBackgrounds={"character":{"fog":{"type":2,"start":500,"end":1000,"color":[0,0,0.4,1]},"table":"MnSelectChrDataTable","offset":16,"eye":[0,0,130],"interest":[0,0,0],"near":0.10000000149011612,"far":5000,"fov":24.999998092651367,"period":200},"stage":{"fog":{"type":2,"start":190,"end":235,"color":[0,0,0.09803921568627451,1]},"table":"MnSelectStageDataTable","offset":176,"eye":[0,0,106],"interest":[0,0,0],"near":0.5,"far":5000,"fov":24.999998092651367,"period":1600}};

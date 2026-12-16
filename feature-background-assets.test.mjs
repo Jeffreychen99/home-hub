@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {gunzipSync} from 'node:zlib';
+import {handleFeatureBackground} from './feature-background-assets.mjs';
+async function run(path,encoding='',method='GET'){const r={writeHead(s,h){this.status=s;this.headers=h},end(b){this.body=b}};const handled=await handleFeatureBackground({method,headers:{'accept-encoding':encoding}},r,new URL(path,'http://local'));return{handled,...r};}
+test('both original archives deliver identical raw and compressed payloads',async()=>{for(const scene of ['character','stage']){const path='/melee-assets/'+scene+'-background.dat',raw=await run(path),compressed=await run(path,'gzip');assert.equal(raw.status,200);assert.equal(compressed.status,200);assert.equal(compressed.headers['Content-Encoding'],'gzip');assert.deepEqual(gunzipSync(compressed.body),raw.body);assert.ok(compressed.body.length<raw.body.length);}});
+test('asset route rejects mutations and ignores unlisted paths',async()=>{assert.equal((await run('/melee-assets/character-background.dat','','POST')).status,405);assert.equal((await run('/melee-assets/private.dat')).handled,false);});

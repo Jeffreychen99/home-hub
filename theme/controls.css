@@ -1,0 +1,128 @@
+/* Shared control family, adapted from the approved continuous main-menu silhouette. */
+:root{--hub-control-yellow:#ffca00;--hub-control-amber:#cb9732}
+@supports(color:color(display-p3 1 .792157 0)){:root{--hub-control-yellow:color(display-p3 1 .792157 0)}}
+html body .hub-control:not(.hub-compact){position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;min-height:46px;min-width:108px;padding:10px 38px 10px 25px;color:var(--hub-control-amber)!important;font:italic 700 20px/1.15 'Arial Narrow','Avenir Next Condensed',sans-serif;letter-spacing:-.025em;text-decoration:none;paint-order:stroke fill;-webkit-text-stroke:.65px #03050b80;filter:none!important;vertical-align:middle;white-space:nowrap}
+html body .hub-control-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;-webkit-text-stroke:0;stroke:none}
+.hc-surface{fill:#020613b8}.hc-fill{fill:transparent}
+.hc-rim{fill:var(--hc-idle);stroke:none}
+.hc-aura{fill:#99752b;opacity:.65;filter:blur(2.5px) drop-shadow(0 0 4px #99752b99) drop-shadow(0 0 8px #99752b2e)}
+.hc-halo{fill:none;stroke:#cce889;stroke-width:7;opacity:0;filter:blur(1px) drop-shadow(0 0 3px #cde68ecc)}
+.hc-glint{fill:none;stroke:var(--hub-control-yellow);stroke-width:1;stroke-dasharray:55 650;opacity:.5;animation:hc-glint 4s linear infinite}
+.hc-waves{opacity:0}.hc-waves circle{fill:none;stroke:#718ddd;stroke-width:1.2;opacity:0;filter:blur(.65px) drop-shadow(0 0 2px #526be2);transform-origin:0 0}
+html body .hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible){color:#050500!important;-webkit-text-stroke:.25px #08090066}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible) .hc-fill{fill:var(--hub-control-yellow);stroke:var(--hub-control-yellow);stroke-width:5;stroke-linejoin:round}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible) .hc-rim{fill:var(--hub-control-yellow)}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible) .hc-aura{fill:var(--hub-control-yellow);filter:blur(2.5px) drop-shadow(0 0 5px var(--hub-control-yellow));opacity:.85}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-halo{opacity:.7}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-waves{opacity:1}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-waves circle{animation:hc-wave 2.4s linear infinite}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-waves circle:nth-child(2){animation-delay:.24s}
+html body .hub-control.hub-danger{--hub-control-amber:#ef9293;--hub-control-yellow:#e46e73}
+.hub-danger .hc-rim{fill:#a94c54}.hub-danger .hc-aura{fill:#a94c54;filter:blur(2.5px) drop-shadow(0 0 4px #a94c5499)}
+html body .hub-control:disabled{opacity:.4;cursor:not-allowed}
+html body .hub-control.hub-compact{font:italic 700 17px/1.2 'Arial Narrow','Avenir Next Condensed',sans-serif;color:var(--hub-control-amber);background:#020613b8;border-color:#99752b88;border-radius:50%;min-width:44px;min-height:44px;padding:6px}
+html body :is(h1,h2,h3,.project-title){font-family:'Arial Narrow','Avenir Next Condensed',sans-serif;font-style:italic;letter-spacing:-.025em}
+html body .screen-nav{gap:10px;border-top-color:#6176bb40}
+html body .screen-nav>.hub-control{min-width:0;font-size:21px}
+html body .app-tabs{gap:6px}
+html body .app-tabs>.hub-control{display:inline-flex;align-items:center;justify-content:center;min-width:168px;padding-inline:28px 48px;box-sizing:border-box}
+@keyframes hc-glint{from{stroke-dashoffset:705}to{stroke-dashoffset:0}}
+@keyframes hc-wave{0%{transform:scale(2.15);opacity:0}7%{transform:scale(1.95);opacity:.2}27%{transform:scale(1.35);opacity:.48}38%,100%{transform:scale(1);opacity:0}}
+@media(max-width:700px){
+ html body .hub-control:not(.hub-compact){font-size:18px;min-height:46px;padding:9px 29px 9px 20px;min-width:96px}
+ html body .screen-nav{gap:4px}
+ html body .screen-nav>.hub-control{font-size:18px;min-width:0;padding-inline:15px 25px}
+ html body .app-tabs{gap:2px;flex-wrap:wrap}
+ html body .app-tabs>.hub-control{font-size:17px;min-width:0;padding-inline:17px 28px}
+}
+@media(prefers-reduced-motion:reduce){.hc-glint,.hc-waves circle{animation:none!important}.hc-waves{display:none}}
+
+/* Keep labels clear of the cap, including long finance section names. */
+html body .screen-nav>.hub-control:not(.hub-compact){white-space:normal;overflow-wrap:break-word;text-align:center;line-height:1.05}
+html body.endless-page .eo-watch-sidebar .eo-stop-row .hub-control{font-size:19px;padding:10px 36px 10px 24px;min-height:46px}
+@media(min-width:1100px){
+ html body .finance-screen-host>.screen-nav>.hub-control{min-height:58px;font-size:20px;padding:9px 35px 9px 24px;text-align:center}
+}
+
+html body .hub-control:not(.hub-compact){font-style:normal}
+.hub-control-label{display:inline-block;min-width:0;max-width:100%;transform:skewX(-7deg);text-shadow:0 0 .7px #0008}
+html body .session-row.hub-control{font-size:18px;min-height:44px;padding:9px 34px 9px 23px;white-space:normal;line-height:1.05;text-align:center}
+html body .upload-label.hub-control{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+html body #find.hub-control>span[aria-hidden],html body #save.hub-control>span[aria-hidden],html body .upload-label.hub-control>span[aria-hidden]{display:none}
+
+@media(max-width:600px){
+ html body .app-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 7px;padding:14px 10px 6px!important}
+ html body .app-tabs>a.hub-control{width:auto;min-height:46px;flex-basis:auto;font-size:18px}
+}
+
+.melee-background{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html body.melee-background-ready{background:#000019!important}
+body.melee-background-ready::before,body.melee-background-ready::after{display:none!important}
+
+/* Clocked source tracks replace independent CSS loops without restarting on focus. */
+body.melee-motion-ready .selection-ripple,body.melee-motion-ready .hc-waves circle{animation:none!important}
+body.melee-motion-ready image.selection-ripple,body.melee-motion-ready .hc-wave-image{filter:none;transform-origin:0 0;pointer-events:none}
+body.melee-motion-ready .menu-preview.changing .preview-pane{animation:none}
+html body.melee-motion-ready[data-active-view=home] main{transform:var(--menu-camera,none);transition:none}
+@media(prefers-reduced-motion:reduce){body.melee-motion-ready .selection-ripples,body.melee-motion-ready .hc-waves{display:none!important}html body.melee-motion-ready[data-active-view=home] main{transform:none}}
+
+/* Original mesh/material sprites replace the traced fallback once decoded. */
+.native-button-art{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.melee-native-controls .native-button-art{display:block}
+.melee-native-controls .feature-card.native-art-ready>.melee-button-art,.melee-native-controls .hub-control.native-art-ready>.hub-control-art{visibility:hidden}
+.melee-native-controls .hub-danger>.native-button-art{filter:hue-rotate(310deg) saturate(.55)}
+@font-face{font-family:MeleeMenu;src:url("melee-assets/menu-lettering.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:MeleeSIS;src:url("melee-assets/sis-lettering.ttf") format("truetype");font-weight:100 900;font-display:swap}
+html body,html body input,html body textarea,html body select{font-family:MeleeSIS,Arial,sans-serif;font-synthesis:none}
+html body :is(h1,h2,h3,.brand,.hub-control-label,.menu-description,.menu-preview a){font-family:MeleeMenu,MeleeSIS,Arial,sans-serif;font-synthesis:none}
+html body .feature-card h2,html body .feature-card:nth-child(n+3) h2{font-family:MeleeMenu,MeleeSIS,Arial,sans-serif;font-weight:400;letter-spacing:0;transform:translateY(-2%) skewX(-7deg) scaleX(.92)}
+html body .menu-initial{font-size:1em}
+.melee-native-frame .melee-frame,.melee-native-frame .preview-frame,.melee-native-frame .preview-orbits,.melee-native-frame .preview-art,.melee-native-frame .preview-vertical{visibility:hidden}
+html body.melee-native-frame .preview-pane{background:none;border:0;box-shadow:none;transform:none}
+.melee-native-controls .feature-card h2{position:relative;z-index:1}
+
+html body[data-active-view=home] .intro h1{font-family:MeleeMenu,MeleeSIS,sans-serif;font-weight:400;font-style:normal;transform:skewX(-12deg);letter-spacing:0;text-shadow:none}
+html body.melee-native-frame .menu-description{border:0;box-shadow:none;background:#02061355;bottom:6.5%;left:18%;right:17%;font-family:MeleeSIS,sans-serif;font-size:clamp(16px,2vw,24px);font-weight:400;line-height:1.2}
+body:not([data-active-view=home]) main{position:relative;isolation:isolate}
+body:not([data-active-view=home]) main::before{content:"";position:absolute;inset:5px;z-index:-1;border:18px solid transparent;border-image:url("melee-assets/frame.png") 34 32 24 32 stretch;pointer-events:none;opacity:.7}
+@media(max-width:700px){html body .feature-card h2,html body .feature-card:nth-child(n+3) h2{transform:translateY(-2%) skewX(-7deg) scaleX(.88)}html body.melee-native-frame .menu-description{bottom:6%;left:11%;right:11%;font-size:15px}body:not([data-active-view=home]) main::before{border-width:12px;inset:1px;opacity:.5}}
+.melee-native-controls .feature-card .selection-ripples{visibility:visible;translate:-20px 0}
+.melee-native-controls .feature-card{filter:none!important}
+.melee-native-controls .hub-control:not(.hub-danger){filter:none}
+
+html body .feature-card h2,html body .feature-card:nth-child(n+3) h2{transform:translateY(-2%) skewX(-7deg) scaleX(var(--native-label-fit,.92))}
+:root{--hub-display:MeleeMenu,MeleeSIS,sans-serif}
+html body.codex-view #chat{font-family:MeleeSIS,Arial,sans-serif}
+html body.codex-view .chat-panel{background:#080e24bf}
+html body a.brand.hub-control{display:inline-flex;align-items:center;justify-content:center;min-width:196px;min-height:48px;padding:9px 44px 9px 28px}
+html body .brand.hub-control>.hub-control-label{font-size:26px;line-height:1.15;letter-spacing:0;margin:0}
+
+html body.melee-native-frame .menu-preview a{-webkit-text-stroke:1px #030716;paint-order:stroke fill;text-shadow:none}
+
+/* Shared C-stick perspective; vertical touch scrolling remains available on features. */
+html body.melee-motion-ready:not([data-active-view=home]) .melee-camera-stage{transform:var(--menu-camera,none);transform-origin:50% 50%;touch-action:pan-y}
+html body.menu-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+@media(prefers-reduced-motion:reduce){html body.melee-motion-ready :is(main,.melee-camera-stage){transform:none!important}}
+
+/* Center each label in the rail, reserving the circular cap on the right. */
+html body .hub-control:not(.hub-compact){text-align:center;justify-content:center;align-items:center}
+html body .session-row.hub-control{text-align:center}
+
+html body .codex-toolbar>a.hub-control{min-width:168px;min-height:46px;padding:9px 44px 9px 26px;box-sizing:border-box;flex-shrink:0}
+html body.codex-view #session-new.hub-control{text-align:center}
+@media(max-width:600px){html body .codex-toolbar>a.hub-control{min-width:144px;padding-inline:22px 36px;font-size:18px}}
+
+/* Let source rings extend past the rail; native sprites replace only the surfaces. */
+.melee-native-controls .hub-control .hc-waves{visibility:visible}
+.melee-native-controls .hub-control>.hub-control-art{z-index:1}
+html body .hub-control:not(.hub-compact){overflow:visible}
+html body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+/* Measure the rail opening, reserving the sloped end, cap and outline. */
+html body .hub-control:not(.hub-compact):not(.melee-row)>.hub-control-label{transform:translateX(var(--native-control-shift,0px)) skewX(-7deg) scaleX(var(--native-control-fit,1))!important;transform-origin:center;white-space:nowrap;flex-shrink:0}
+
+/* Text and native rail commit their selection state in the same painted frame. */
+html body .hub-control.native-art-ready:not(.hub-compact):not(.melee-row):not(.hub-utility-tool):not(.melee-back){color:var(--hub-control-amber)!important;-webkit-text-stroke:.65px #03050b80}
+html body .hub-control.native-art-ready:not(.hub-compact):not(.melee-row):not(.hub-utility-tool):not(.melee-back)[data-native-selected=true]{color:#050500!important;-webkit-text-stroke:.25px #08090066}
+
+html body .feature-card.native-art-ready h2{color:var(--hub-control-amber)!important}
+html body .feature-card.native-art-ready[data-native-selected=true] h2{color:#050500!important}
